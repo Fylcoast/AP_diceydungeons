@@ -108,7 +108,7 @@ item_name_groups: dict[str, set[str]] = {
     "Witch Episode Completion": set([f"Witch - Episode {i} Completed" for i in range(1, 7)]),
     "Jester Episode Completion": set([f"Jester - Episode {i} Completed" for i in range(1, 7)]),
 
-    "All Equipment": set([k for k in item_metadata.keys()])
+    "All Equipment": set([k for k in item_metadata.keys() if ',' not in k])
 }
 
 class DiceyDungeonsItem(Item):

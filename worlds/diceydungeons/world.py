@@ -46,6 +46,8 @@ class DiceyDungeonsWorld(World):
     
     def fill_slot_data(self) -> Mapping[str, Any]:
         ret = self.options.as_dict(
+            "goal",
+            "episode_goal",
             "levelsanity", 
             "checks_per_chest", 
             "checks_per_shop", 

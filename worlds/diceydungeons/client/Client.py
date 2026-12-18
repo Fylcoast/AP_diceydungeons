@@ -306,7 +306,7 @@ class DiceyDungeonsContext(CommonContext):
                         finished_all_episodes = False
 
             # Goal = 0 means we need all episodes completed. Goal = 1 means we need specific episode completed count.
-            goal: int = self.slot_data["goal"]
+            goal: int =  self.slot_data["goal"] if "goal" in self.slot_data else 0
             if (goal == 0 and finished_all_episodes) or (goal == 1 and finished_episode_count >= self.slot_data["episode_goal"]):
                 await self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
                 self.finished_game = True

@@ -17,7 +17,7 @@ The Finale is not yet supported though.
 
 ## What is the goal of Dicey Dungeons when randomized?
 
-The game is Completed once you have beaten all 6 episodes for all of your selected Characters.
+The game is Completed once you have achieved your configured Goal. If your goal is "All Episodes", you must beat all 6 episodes for all of your selected Characters. If your goal is "Episode Count", you must beat a configured number of episodes across all characters.
 
 ## What items and locations get shuffled?
 

@@ -108,6 +108,8 @@ item_name_groups: dict[str, set[str]] = {
     "Witch Episode Completion": set([f"Witch - Episode {i} Completed" for i in range(1, 7)]),
     "Jester Episode Completion": set([f"Jester - Episode {i} Completed" for i in range(1, 7)]),
 
+    "Total Episode Completion": set([f"{character} - Episode {episode} Completed" for character in CHARACTER_NAME_TO_LIST_POS.keys() for episode in range(1, 7)]),
+
     "All Equipment": set([k for k in item_metadata.keys() if ',' not in k])
 }
 
@@ -129,6 +131,9 @@ def create_all_items(world: DiceyDungeonsWorld) -> None:
 
     # Require "use equipment from any character" has "open" equipment availability set
     assert (not world.options.use_equipment_from_any_character.value) or world.options.equipment_availability.value == 1, "Open equipment availability must be set if playing with Use equipment from any character"
+
+    # Require there be enough episodes to complete episode goal, if set
+    assert world.options.goal.value == 0 or world.options.episode_goal.value <= len(characters) * 6, "Must not require more episodes for goal than are available with selected characters."
         
     # Split dice
     if world.options.split_dice and world.options.dice_shards_per_die > 0:

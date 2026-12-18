@@ -11,6 +11,33 @@ MAXIMUM_CHECKS_PER_TRADE: int = 5
 MAXIMUM_DICE_SHARDS_PER_DIE: int = 5
 MAXIMUM_BONUS_DICE_SHARDS: int = 12
 
+class Goal(Choice):
+    '''
+    Determines the goal condition for Dicey Dungeons.
+
+    all_episodes: Must complete all 6 episodes for all chosen characters.
+    episode_count: Must complete a set number of episodes across all characters, value
+    determined by the Goal Episodes options.
+    '''
+    display_name = "Goal"
+    
+    option_all_episodes = 0
+    option_episode_count = 1
+
+    default = option_all_episodes
+
+class EpisodeGoal(Range):
+    '''
+    Determines the number of episodes which must be completed across all characters
+    to goal.
+    NOTE: Only takes effect when Goal is "Episode Count".
+    NOTE 2: Value must not exceed 6 * the number of characters you have selected!
+    '''
+    display_name = "Episode Goal"
+    range_start = 0
+    range_end = 36
+    default = 6
+
 class ChecksPerChest(Range):
     '''
     Determines the number of AP items that can
@@ -280,6 +307,8 @@ class RemoveChecksWhenSent(DefaultOnToggle):
 
 @dataclass
 class DiceyDungeonsOptions(PerGameCommonOptions):
+    goal: Goal
+    episode_goal: EpisodeGoal
     levelsanity: Levelsanity
     checks_per_chest: ChecksPerChest
     checks_per_shop: ChecksPerShop
@@ -306,6 +335,10 @@ class DiceyDungeonsOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup(
+        "Goal Options",
+        [Goal, EpisodeGoal]
+    ),
+    OptionGroup(
         "Location Options",
         [Levelsanity, ChecksPerShop, ChecksPerChest, ChecksPerTrade],
     ),
@@ -325,6 +358,8 @@ option_groups = [
 
 option_presets = {
     "dev-recommended": {
+        "goal": Goal.default,
+        "episode_goal": 6,
         "levelsanity": True,
         "checks_per_chest": 1,
         "checks_per_shop": 2,
@@ -350,6 +385,8 @@ option_presets = {
         "use_equipment_from_any_character": False
     },
     "check-lover": {
+        "goal": Goal.default,
+        "episode_goal": 36,
         "levelsanity": True,
         "checks_per_chest": 3,
         "checks_per_shop": 3,
@@ -375,6 +412,8 @@ option_presets = {
         "use_equipment_from_any_character": False
     },
     "inventor-recommended": {
+        "goal": Goal.default,
+        "episode_goal": 6,
         "levelsanity": True,
         "checks_per_chest": 1,
         "checks_per_shop": 1,
@@ -400,6 +439,8 @@ option_presets = {
         "use_equipment_from_any_character": False
     },
     "inventor-rust-recommended": {
+        "goal": Goal.default,
+        "episode_goal": 6,
         "levelsanity": True,
         "checks_per_chest": 1,
         "checks_per_shop": 1,

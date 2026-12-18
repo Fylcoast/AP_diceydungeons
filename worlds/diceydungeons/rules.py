@@ -112,4 +112,7 @@ def set_all_location_rules(world: DiceyDungeonsWorld) -> None:
 
 
 def set_completion_condition(world: DiceyDungeonsWorld) -> None:
-    world.multiworld.completion_condition[world.player] = lambda state: state.has("All episodes completed", world.player)
+    if (world.options.goal.value == 0):
+        world.multiworld.completion_condition[world.player] = lambda state: state.has("All episodes completed", world.player)
+    else:
+        world.multiworld.completion_condition[world.player] = lambda state: state.has_group("Total Episode Completion", world.player, world.options.episode_goal.value)

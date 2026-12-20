@@ -298,16 +298,23 @@ class DiceyDungeonsContext(CommonContext):
             items_received_str = [self.item_names.lookup_in_game(net_item.item, self.game) for net_item in self.items_received]
             finished_all_episodes: bool = True
             finished_episode_count: int = 0
+            finished_episode_6_count: int = 0
             for character in self.slot_data["character"]:
                 for episode_num in range(1, 7):
                     if f"{character} - Episode {episode_num} Completed" in items_received_str:
                         finished_episode_count = finished_episode_count + 1
+                        if episode_num == 6:
+                            finished_episode_6_count = finished_episode_6_count + 1
                     else:
                         finished_all_episodes = False
 
-            # Goal = 0 means we need all episodes completed. Goal = 1 means we need specific episode completed count.
+            # Goal = 0 means we need all episodes completed. 
+            # Goal = 1 means we need specific episode completed count.
+            # Goal = 2 means we need Backstage completed, and all Episode 6's.
             goal: int =  self.slot_data["goal"] if "goal" in self.slot_data else 0
-            if (goal == 0 and finished_all_episodes) or (goal == 1 and finished_episode_count >= self.slot_data["episode_goal"]):
+            if (goal == 0 and finished_all_episodes) \
+            or (goal == 1 and finished_episode_count >= self.slot_data["episode_goal"]) \
+            or (goal == 2 and finished_episode_6_count == 6 and "Backstage Completed" in items_received_str):
                 await self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
                 self.finished_game = True
 

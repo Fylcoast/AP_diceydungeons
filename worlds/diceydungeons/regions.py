@@ -25,6 +25,9 @@ def create_all_regions(world: DiceyDungeonsWorld) -> None:
                 region = Region(character + " - " + episode + " - " + floor, world.player, world.multiworld)
                 regions.append(region)
 
+    # Region for Backstage
+    regions.append(Region("Backstage", world.player, world.multiworld))
+
     world.multiworld.regions += regions
 
 def connect_regions(world: DiceyDungeonsWorld) -> None:
@@ -46,3 +49,7 @@ def connect_regions(world: DiceyDungeonsWorld) -> None:
                 post = world.get_region(character + " - " + episode + " - " + floors[i])
                 # Safe to give connection same name as exit location, because everything only has one connection?
                 pre.connect(post, post.name)
+
+    # Menu also leads to Backstage
+    region = world.get_region("Backstage")
+    menu.connect(region, region.name)

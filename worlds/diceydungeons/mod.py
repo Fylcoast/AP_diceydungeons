@@ -10,6 +10,7 @@ import shutil
 from BaseClasses import Location, Item, ItemClassification
 
 from .data.episode_data import *
+from .data.globals import *
 
 if TYPE_CHECKING:
     from . import DiceyDungeonsWorld
@@ -140,7 +141,7 @@ class DiceyDungeonsClientModGenerator():
         rows: list[dict] = []
         fieldnames: list[str] | None = None
 
-        for character in sorted(characters):
+        for character in sorted(characters, key=lambda x: CHARACTER_NAME_TO_LIST_POS[x] if x in CHARACTER_NAME_TO_LIST_POS else 7):
             package_path = files(__package__).joinpath('data', f'{character.lower()}_vanilla_progression_data', self.mod_name, 'data', 'text', csv_name)
             if not package_path.is_file():
                 continue
@@ -340,8 +341,11 @@ class DiceyDungeonsClientModGenerator():
         # Conditionally populate other files, based on Options selected.
         if self.slot_data['episode_progression'] == 0:
             # Vanilla progression
-            self.generate_episodes_csv(self.slot_data['character'], os.path.join(dest_dir, self.mod_name, 'data', 'text'))
-            self.generate_characters_csv(self.slot_data['character'], os.path.join(dest_dir, self.mod_name, 'data', 'text'))
+            character_list: list[str] = self.slot_data['character'].copy()
+            if self.slot_data['goal'] == 2:
+                character_list.append('Backstage')
+            self.generate_episodes_csv(character_list, os.path.join(dest_dir, self.mod_name, 'data', 'text'))
+            self.generate_characters_csv(character_list, os.path.join(dest_dir, self.mod_name, 'data', 'text'))
         else:
             # Open world
             open_world_files = files(__package__).joinpath('data', 'open_world_data', self.mod_name)
@@ -420,7 +424,7 @@ class DiceyDungeonsClientModGenerator():
 
         # Upgrade starting equipment
         if 'upgrade_equipment' in self.slot_data and self.slot_data['upgrade_equipment'] >= 1:
-            self.upgrade_starting_equipment(episodes_path, ['Witch'])
+            self.upgrade_starting_equipment(episodes_path, ['Witch', 'Backstage'])
             # Make sure to include episode 6
             upgraded_initial_equipment_files = files(__package__).joinpath('data', 'upgrade_starting_equipment', self.mod_name)
             self._write_package_files_to_dir(upgraded_initial_equipment_files, self.mod_name, dest_dir)
@@ -428,11 +432,11 @@ class DiceyDungeonsClientModGenerator():
         # Upgrade all equipment
         if 'upgrade_equipment' in self.slot_data and self.slot_data['upgrade_equipment'] == 2:
             for addition in start_game_upgrade_all_equipment_additions:
-                self.add_to_all_start_scripts(episodes_path, addition, ['Witch'])
+                self.add_to_all_start_scripts(episodes_path, addition, ['Witch', 'Backstage'])
 
             # Handle Witch upgrade spell slots
             self.witch_upgrade_spells(episodes_path)
 
             # Also handle level ups.
-            self.replace_text_in_column(episodes_path, 'Script: Define Level Up Rewards', 'leveluprewards', 'upgraded_leveluprewards', ['Witch'])
+            self.replace_text_in_column(episodes_path, 'Script: Define Level Up Rewards', 'leveluprewards', 'upgraded_leveluprewards', ['Witch', 'Backstage'])
 

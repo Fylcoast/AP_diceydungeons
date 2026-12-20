@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 # Current Warrior item ID blocks taken:
 # 1-300ish: all equipment
 # 911-966: Episode completion
+# 999: Backstage completion
 # 1011-1066: Progressive level ups
 # 9990-9998: Filler items
 # 9999: Dice Shard
@@ -40,6 +41,9 @@ for character_index, character in CHARACTER_CODE_TO_NAME.items():
         ITEM_NAME_TO_ID[character + " - Ep. " + str(episode) + " Prog. Level Up"] = 1000 + 10 * character_index + episode
         DEFAULT_ITEM_CLASSIFICATIONS[character + " - Ep. " + str(episode) + " Prog. Level Up"] = ItemClassification.progression
 
+# Backstage completion
+ITEM_NAME_TO_ID["Backstage Completed"] = 999
+DEFAULT_ITEM_CLASSIFICATIONS["Backstage Completed"] = ItemClassification.progression
 
 # Filler
 filler_items: list[str] = ["Frog's Broadsword", "Audrey's Dumbbell", "Rotten Apple's Pet Worm", "Wizard's Spellbook"]
@@ -110,6 +114,8 @@ item_name_groups: dict[str, set[str]] = {
 
     "Total Episode Completion": set([f"{character} - Episode {episode} Completed" for character in CHARACTER_NAME_TO_LIST_POS.keys() for episode in range(1, 7)]),
 
+    "Backstage Episode Completion": set([f"{character} - Episode 6 Completed" for character in CHARACTER_NAME_TO_LIST_POS.keys()]),
+
     "All Equipment": set([k for k in item_metadata.keys() if ',' not in k])
 }
 
@@ -134,6 +140,9 @@ def create_all_items(world: DiceyDungeonsWorld) -> None:
 
     # Require there be enough episodes to complete episode goal, if set
     assert world.options.goal.value == 0 or world.options.episode_goal.value <= len(characters) * 6, "Must not require more episodes for goal than are available with selected characters."
+
+    # Require all 6 characters if goal is Backstage.
+    assert world.options.goal.value != 2 or len(characters) == 6, "Must include all characters to complete the Backstage finale."
         
     # Split dice
     if world.options.split_dice and world.options.dice_shards_per_die > 0:

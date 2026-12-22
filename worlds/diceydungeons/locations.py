@@ -18,6 +18,7 @@ LOCATION_NAME_TO_ID: dict[str, int] = {}
 
 # Current Location ID blocks taken:
 # 911-966: Episode completion
+# 999: Backstage completion
 # 1112-1666: Level ups
 # 111101-665599: pickups for all characters
 
@@ -38,6 +39,8 @@ for character_code, character in CHARACTER_CODE_TO_NAME.items():
         # ID: 9<Character Code><Episode>
         LOCATION_NAME_TO_ID[character + " - Episode " + str(episode) + " Completed"] = 900 + 10 * character_code + episode
 
+# Backstage completion
+LOCATION_NAME_TO_ID["Backstage Completed"] = 999
 
 # Physical locations convention:
 # Location name: <Character> - Ep. # Fl. # - <Location Type> <Number>
@@ -91,6 +94,15 @@ def create_regular_locations(world: DiceyDungeonsWorld) -> None:
 
     # Assert that they've selected a character
     assert world.options.character.value, "Must play with at least one character"
+
+    # Backstage completion placement
+    loc_name = "Backstage Completed"
+    region_name = "Backstage"
+    region = world.get_region(region_name)
+    backstage_completed = DiceyDungeonsLocation(world.player, loc_name, LOCATION_NAME_TO_ID[loc_name], region)
+    region.locations.append(backstage_completed)
+    backstage_item = items.DiceyDungeonsItem(loc_name, ItemClassification.progression, items.ITEM_NAME_TO_ID[loc_name], world.player)
+    backstage_completed.place_locked_item(backstage_item)
 
     # Populate episode locations based on character choice
     characters: set[str] = world.options.character.value

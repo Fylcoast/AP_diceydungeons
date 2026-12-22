@@ -99,6 +99,13 @@ def set_all_entrance_rules(world: DiceyDungeonsWorld) -> None:
             for episode in episode_completions_needed.keys():
                 entrance = world.get_entrance(character + " - " + episode + " - Floor 1")
                 add_rule(entrance, lambda state, required=episode_completions_needed[episode], character=character: state.has_group(character + " Episode Completion", world.player, required))
+
+    # Backstage entrance rules
+    entrance = world.get_entrance("Backstage")
+    if world.options.goal.value == 2:
+        add_rule(entrance, lambda state: state.has_group("Backstage Episode Completion", world.player, 1))
+    else:
+        add_rule(entrance, lambda state: state.has_group("Backstage Episode Completion", world.player, 6))
     
 
 
@@ -114,5 +121,7 @@ def set_all_location_rules(world: DiceyDungeonsWorld) -> None:
 def set_completion_condition(world: DiceyDungeonsWorld) -> None:
     if (world.options.goal.value == 0):
         world.multiworld.completion_condition[world.player] = lambda state: state.has("All episodes completed", world.player)
-    else:
+    elif (world.options.goal.value == 1):
         world.multiworld.completion_condition[world.player] = lambda state: state.has_group("Total Episode Completion", world.player, world.options.episode_goal.value)
+    else:
+        world.multiworld.completion_condition[world.player] = lambda state: state.has("Backstage Completed", world.player)

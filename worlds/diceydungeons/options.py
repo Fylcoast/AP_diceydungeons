@@ -20,6 +20,7 @@ class Goal(Choice):
     determined by the Goal Episodes options.
     backstage_one_bonus_round: Must complete the Backstage finale after it is unlocked by beating a single Bonus Round (Episode 6).
     backstage_all_bonus_rounds: Must complete the Backstage finale AND all 6 Bonus Rounds (Episode 6).
+    NOTE: If playing with Open World episode progression, you probably have access to Backstage right away. Episode 6 requirements stay the same though.
     '''
     display_name = "Goal"
     

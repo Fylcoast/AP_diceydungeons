@@ -18,13 +18,15 @@ class Goal(Choice):
     all_episodes: Must complete all 6 episodes for all chosen characters.
     episode_count: Must complete a set number of episodes across all characters, value
     determined by the Goal Episodes options.
-    backstage: Must complete the Backstage finale (requires being episode 6 for all characters).
+    backstage_one_bonus_round: Must complete the Backstage finale after it is unlocked by beating a single Bonus Round (Episode 6).
+    backstage_all_bonus_rounds: Must complete the Backstage finale AND all 6 Bonus Rounds (Episode 6).
     '''
     display_name = "Goal"
     
     option_all_episodes = 0
     option_episode_count = 1
-    option_backstage = 2
+    option_backstage_one_bonus_round = 2
+    option_backstage_all_bonus_rounds = 3
 
     default = option_all_episodes
 
@@ -387,7 +389,7 @@ option_presets = {
         "use_equipment_from_any_character": False
     },
     "check-lover": {
-        "goal": Goal.option_backstage,
+        "goal": Goal.option_backstage_all_bonus_rounds,
         "episode_goal": 36,
         "levelsanity": True,
         "checks_per_chest": 3,

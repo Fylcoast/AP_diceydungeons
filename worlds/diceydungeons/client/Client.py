@@ -314,7 +314,8 @@ class DiceyDungeonsContext(CommonContext):
             goal: int =  self.slot_data["goal"] if "goal" in self.slot_data else 0
             if (goal == 0 and finished_all_episodes) \
             or (goal == 1 and finished_episode_count >= self.slot_data["episode_goal"]) \
-            or (goal == 2 and finished_episode_6_count == 6 and "Backstage Completed" in items_received_str):
+            or (goal == 2 and finished_episode_6_count >= 1 and "Backstage Completed" in items_received_str) \
+            or (goal == 3 and finished_episode_6_count >= 6 and "Backstage Completed" in items_received_str):
                 await self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
                 self.finished_game = True
 

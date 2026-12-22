@@ -142,7 +142,7 @@ def create_all_items(world: DiceyDungeonsWorld) -> None:
     assert world.options.goal.value == 0 or world.options.episode_goal.value <= len(characters) * 6, "Must not require more episodes for goal than are available with selected characters."
 
     # Require all 6 characters if goal is Backstage.
-    assert world.options.goal.value != 2 or len(characters) == 6, "Must include all characters to complete the Backstage finale."
+    assert world.options.goal.value in (0, 1) or len(characters) == 6, "Must include all characters to complete the Backstage finale."
         
     # Split dice
     if world.options.split_dice and world.options.dice_shards_per_die > 0:

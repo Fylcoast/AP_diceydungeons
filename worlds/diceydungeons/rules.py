@@ -102,7 +102,10 @@ def set_all_entrance_rules(world: DiceyDungeonsWorld) -> None:
 
     # Backstage entrance rules
     entrance = world.get_entrance("Backstage")
-    add_rule(entrance, lambda state: state.has_group("Backstage Episode Completion", world.player, 6))
+    if world.options.goal.value == 2:
+        add_rule(entrance, lambda state: state.has_group("Backstage Episode Completion", world.player, 1))
+    else:
+        add_rule(entrance, lambda state: state.has_group("Backstage Episode Completion", world.player, 6))
     
 
 

@@ -61,6 +61,11 @@ If the folder is incorrect, please correct it in the "diceydungeons_options" sec
 1. For Jester, level up rewards which are not booster packs will not be upgraded. This also is a known limitation, fix is not currently planned.
 1. If none of the above, it is probably a bug, feel free to report it to the discord!
 
+## I beat the Backstage finale, but I didn't goal. What gives?
+Due to technical limitations, the Backstage episode appears and can be attempted after any character's Bonus Round (Episode 6) is cleared.
+If your Goal setting includes all 6 bonus rounds, they must all still be beaten (like they would have to be in the base game), even though Backstage appears early.
+The episodes can be beaten in any order though, including after Backstage. Once all 7 checked episodes (6 Bonus Rounds and Backstage) are cleared, the goal should send.
+
 ## If I'm playing with "Use equipment from any character" enabled, what equipment should I exclude?
 There is some equipment that is character-specific, that is best to avoid if not relevant, since they will not do anything in your run.
 These items are listed below, grouped by the character that they are for (if not applicable to your run, I recommend excluding them):

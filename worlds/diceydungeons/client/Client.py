@@ -310,7 +310,8 @@ class DiceyDungeonsContext(CommonContext):
 
             # Goal = 0 means we need all episodes completed. 
             # Goal = 1 means we need specific episode completed count.
-            # Goal = 2 means we need Backstage completed, and all Episode 6's.
+            # Goal = 2 means we need Backstage completed, and any Episode 6.
+            # Goal = 3 means we need Backstage completed, and all Episode 6's.
             goal: int =  self.slot_data["goal"] if "goal" in self.slot_data else 0
             if (goal == 0 and finished_all_episodes) \
             or (goal == 1 and finished_episode_count >= self.slot_data["episode_goal"]) \

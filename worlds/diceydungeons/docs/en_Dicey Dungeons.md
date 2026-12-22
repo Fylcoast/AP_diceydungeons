@@ -36,6 +36,10 @@ NOTE: Due to technical limitations, items do not get sent to the multiworld imme
 
 Your Client will report receiving the item, and the item will be added to future episode generation, but your current run will not be affected in any way.
 
+## Why can I only play the first episode?
+
+If you are playing with vanilla episode progression, you will notice when you start the game that you are forced to play any character's first episode only. This is normal. Once you die or complete the episode, the next episodes will be unlocked for that character. This is a holdover from base game logic.
+
 ## Why aren't my items appearing?
 
 You may be wondering where your equipment is, if you've received some from the multiworld but keep getting filler in your chests / shops. All of the following prevent you from receiving real equipment:

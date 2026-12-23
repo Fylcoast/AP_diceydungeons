@@ -195,39 +195,37 @@ class FloorItems:
         """Are all lists full to capacity for floor?"""
         return self.are_floor_chests_filled() and self.are_floor_shops_filled() and self.are_floor_trades_filled()
     
-    def add_item_if_possible(self, item: str, allow_anywhere: bool) -> bool:
+    def add_item_if_possible(self, item: str, open_equipment_availability: bool, use_equipment_from_any_character: bool) -> bool:
         """Try to add item to our floor. If we added it, return True, else, return False."""
         if self.is_floor_full():
             return False
         
         item_to_add: str = get_safe_item_name(item)
-        
-        if not allow_anywhere:
-            item_data: dict = item_metadata[item][item_metadata_mapping[self.character_num]]
-            
-            if not self.are_floor_chests_filled() and self.episode_num in item_data['episode'] and 'chest' in item_data['location_types']:
-                self.add_to_chests(item_to_add)
-                return True
-            
-            if not self.are_floor_shops_filled() and self.episode_num in item_data['episode'] and 'shop' in item_data['location_types']:
-                self.add_to_shops(item_to_add)
-                return True
-            
-            if not self.are_floor_trades_filled() and self.episode_num in item_data['episode'] and 'trade' in item_data['location_types']:
-                self.add_to_trades(item_to_add)
-                return True
-        else:
-            if not self.are_floor_chests_filled() and allowed_in_chests(self.character_num, item_to_add):
-                self.add_to_chests(item_to_add)
-                return True
-            
-            if not self.are_floor_shops_filled() and allowed_in_shops(self.character_num, item_to_add):
-                self.add_to_shops(item_to_add)
-                return True
-            
-            if not self.are_floor_trades_filled() and allowed_in_trades(self.character_num, item_to_add):
-                self.add_to_trades(item_to_add)
-                return True
+        item_data: dict = item_metadata[item][item_metadata_mapping[self.character_num]]
+
+        if (not self.are_floor_chests_filled()) \
+            and allowed_in_chests(self.character_num, item_to_add) \
+            and (use_equipment_from_any_character \
+                or (open_equipment_availability and item_data['episode']) \
+                or (self.episode_num in item_data['episode'] and 'chest' in item_data['location_types'])):
+            self.add_to_chests(item_to_add)
+            return True
+
+        if (not self.are_floor_shops_filled()) \
+            and allowed_in_shops(self.character_num, item_to_add) \
+            and (use_equipment_from_any_character \
+                or (open_equipment_availability and item_data['episode']) \
+                or (self.episode_num in item_data['episode'] and 'shop' in item_data['location_types'])):
+            self.add_to_shops(item_to_add)
+            return True
+
+        if (not self.are_floor_trades_filled()) \
+            and allowed_in_trades(self.character_num, item_to_add) \
+            and (use_equipment_from_any_character \
+                or (open_equipment_availability and item_data['episode']) \
+                or (self.episode_num in item_data['episode'] and 'trade' in item_data['location_types'])):
+            self.add_to_trades(item_to_add)
+            return True
         
         return False
 
@@ -302,10 +300,12 @@ class EpisodeItems:
                             LevelItems(6, self.episode_num, self.character_num)
                         ]
     
-    def item_allowed_for_levels(self, item: str, allow_anywhere: bool) -> bool:
+    def item_allowed_for_levels(self, item: str, open_equipment_availability: bool, use_equipment_from_any_character: bool) -> bool:
         """Check if item is allowed in levels for this episode."""
         item_data: dict = item_metadata[item][item_metadata_mapping[self.character_num]]
-        return allow_anywhere or (self.episode_num in item_data['episode'] and 'chest' in item_data['location_types'] and ',' not in item)
+        return use_equipment_from_any_character \
+            or (open_equipment_availability and item_data['episode']) \
+            or (self.episode_num in item_data['episode'] and 'chest' in item_data['location_types'] and ',' not in item)
 
     def is_level_filled(self, level: int) -> bool:
         """Check if level in this episode is filled. T/F"""
@@ -482,10 +482,11 @@ class GeneratedItems:
                 # It doesn't matter if episodes are samey, because will regenerate before player could play another one.
                 max_level = self.level_ups[character.id][character_episodes[character.id][episode.episode_num - 1].name] + 1
                 filled: bool = False
-                allow_anywhere: bool = self.slot_data["equipment_availability"] == 1
+                open_equipment_availability: bool = self.slot_data["equipment_availability"] == 1
+                use_equipment_from_any_character: bool = self.slot_data["use_equipment_from_any_character"]
 
                 for level in range(2, 7):
-                    if level <= max_level and not episode.is_level_filled(level) and episode.item_allowed_for_levels(item, allow_anywhere) and allowed_in_level_ups(character.id, item):
+                    if level <= max_level and not episode.is_level_filled(level) and episode.item_allowed_for_levels(item, open_equipment_availability, use_equipment_from_any_character) and allowed_in_level_ups(character.id, item):
                         episode.add_to_level(level, f"Equipment:{item}")
                         filled = True
                         break
@@ -493,7 +494,7 @@ class GeneratedItems:
                 if not filled:
                     for floor in episode.floors:
                         # Try to add. If added, go to next episode
-                        if floor.add_item_if_possible(item, allow_anywhere):
+                        if floor.add_item_if_possible(item, open_equipment_availability, use_equipment_from_any_character):
                             break
     
     def fill_with_random_items(self, items: list[str]) -> bool:

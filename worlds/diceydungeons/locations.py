@@ -96,13 +96,14 @@ def create_regular_locations(world: DiceyDungeonsWorld) -> None:
     assert world.options.character.value, "Must play with at least one character"
 
     # Backstage completion placement
-    loc_name = "Backstage Completed"
-    region_name = "Backstage"
-    region = world.get_region(region_name)
-    backstage_completed = DiceyDungeonsLocation(world.player, loc_name, LOCATION_NAME_TO_ID[loc_name], region)
-    region.locations.append(backstage_completed)
-    backstage_item = items.DiceyDungeonsItem(loc_name, ItemClassification.progression, items.ITEM_NAME_TO_ID[loc_name], world.player)
-    backstage_completed.place_locked_item(backstage_item)
+    if world.options.goal.value in (2, 3):
+        loc_name = "Backstage Completed"
+        region_name = "Backstage"
+        region = world.get_region(region_name)
+        backstage_completed = DiceyDungeonsLocation(world.player, loc_name, LOCATION_NAME_TO_ID[loc_name], region)
+        region.locations.append(backstage_completed)
+        backstage_item = items.DiceyDungeonsItem(loc_name, ItemClassification.progression, items.ITEM_NAME_TO_ID[loc_name], world.player)
+        backstage_completed.place_locked_item(backstage_item)
 
     # Populate episode locations based on character choice
     characters: set[str] = world.options.character.value
